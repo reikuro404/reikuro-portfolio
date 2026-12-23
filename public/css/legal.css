@@ -1,0 +1,85 @@
+
+:root{--bg:#E8E4E0;--fg:#1A1818;--fg-rgb:26,24,24;--acc:#6B4F4F;--card:#F0ECE9;color-scheme:light}
+html[data-mode="dark"]{--bg:#1A1818;--fg:#E8E4E0;--fg-rgb:232,228,224;--acc:#D9C6C6;--card:#221F1F;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:'Onest',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:46rem;margin:0 auto;padding:clamp(1.25rem,4vw,3rem) clamp(1.25rem,4vw,2rem) 5rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:clamp(2.5rem,7vw,4.5rem)}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem;border-radius:999px;border:1px solid rgba(var(--fg-rgb),.18);text-decoration:none;font-size:.9375rem;font-weight:500}
+.chip:hover{background:rgba(var(--fg-rgb),.06)}
+.eye{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(var(--fg-rgb),.62)}
+h1{font-size:clamp(2.25rem,6vw,3.5rem);font-weight:600;line-height:1.02;letter-spacing:-.03em;margin:.6rem 0 1rem}
+.lead{font-size:1.125rem;color:rgba(var(--fg-rgb),.75);max-width:40ch}
+h2{font-size:1.5rem;font-weight:600;letter-spacing:-.015em;margin:3.25rem 0 .9rem}
+h3{font-size:1.0625rem;font-weight:600;margin:1.6rem 0 .4rem}
+p,li{font-size:1rem;color:rgba(var(--fg-rgb),.82)}
+p+p{margin-top:.8rem}
+ul{padding-left:1.15rem;display:flex;flex-direction:column;gap:.45rem;margin-top:.6rem}
+.box{background:var(--card);border-radius:1.25rem;padding:1.25rem 1.4rem;margin-top:1rem}
+.box p{margin:0}
+table{width:100%;border-collapse:collapse;margin-top:.8rem;font-size:.9375rem}
+th,td{text-align:left;padding:.65rem .5rem;border-bottom:1px solid rgba(var(--fg-rgb),.12);vertical-align:top}
+th{font-weight:600;color:var(--fg)}
+td{color:rgba(var(--fg-rgb),.8)}
+.small{font-size:.875rem;color:rgba(var(--fg-rgb),.6);margin-top:3rem}
+
+
+.ck{position:fixed;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));z-index:90;transform:translateX(-50%);width:min(34rem,calc(100% - 2rem));
+  display:flex;align-items:center;gap:1rem;padding:.9rem .9rem .9rem 1.2rem;border-radius:1.25rem;background:#1A1818;color:#E8E4E0;
+  box-shadow:0 18px 40px -16px rgba(0,0,0,.55),0 0 0 1px rgba(232,228,224,.12);font:400 .875rem/1.45 'Onest',ui-sans-serif,system-ui,sans-serif}
+.ck[hidden]{display:none}
+.ck p{margin:0;flex:1}.ck a{color:inherit}
+.ck div{display:flex;gap:.5rem;flex:none}
+.ck button{height:2.5rem;padding:0 1rem;border-radius:999px;border:1px solid rgba(232,228,224,.25);background:none;color:inherit;font:inherit;font-size:.8125rem;font-weight:600;line-height:1;cursor:pointer}
+.ck button[data-ck="yes"]{background:#E8E4E0;color:#1A1818;border-color:transparent}
+@media (max-width:539.98px){.ck{flex-direction:column;align-items:stretch}.ck div button{flex:1}}
+
+/* --- Sharp Outer Corners (No Rounded Site/Footer/Navbar Corners) --- */
+:root{--radius-card:0px;--radius-control:0px}
+.hero,.doors,.doors::before,.wallv,.wallv__in,.story,.story__in,.sf,.sfw,.hdr,.hdr.stuck,.hdr__in,.chip,.clock,.menu-btn,.rn,.rn__in,.rn__clock,.rn__mbtn,.rn__panel,.room,.room iframe{border-radius:0!important}
+/* --- Teko (Display/Headings) + Hind (Body/UI) Typography & Rounded Controls --- */
+:root{
+  --font:'Hind',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-display:'Teko',ui-sans-serif,system-ui,sans-serif;
+  --radius-control:9999px;
+  --radius-card-sm:1.25rem;
+}
+body,.loader,.fig__card,.sf,.totop .lbl,.rn__menu,.backd{font-family:var(--font)!important}
+h1,h2,h3,.h1,.cal__word,.cal__measure,.fig__wm,.sf__word,.plate,.doors__head h2,.story__head h2,.intro h1,.card__info h2,.ld__num,.nav-brand{
+  font-family:var(--font-display)!important;
+  font-weight:600;
+  letter-spacing:.015em;
+}
+.h1{line-height:.96}
+.cal__word,.cal__measure{letter-spacing:.01em}
+
+/* Rounded corners for buttons, chips, menu, pills, cards, modals */
+.chip,.clock,.menu-btn,.rn__clock,.rn__menu,.rn__pclose,.backd,.pill__in,.fig__card,.sf__btn,.sf__ghost,.nav button,.nav-brand,.tags li,.live{border-radius:9999px!important}
+.modal__panel,.card,.hcard,.slot-card{border-radius:1.5rem!important}
+
+/* Redesigned Navbar */
+.hdr__in{gap:1rem}
+.nav-brand{display:inline-flex;align-items:center;gap:.55rem;padding:.55rem 1.15rem;border:1px solid var(--chip-line);background:var(--chip-bg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:1.35rem;line-height:1;letter-spacing:.06em;color:var(--foreground);flex:none;transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.nav-brand:hover{transform:translateY(-1px);border-color:var(--accent);background:var(--chip-bg-h)}
+.nav-brand i{width:.5rem;height:.5rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(234,88,12,.18)}
+@media (min-width:1200px){
+  .hdr nav{display:flex;justify-content:center}
+  .nav{display:flex;align-items:center;gap:.25rem;padding:.35rem;border:1px solid var(--chip-line);background:var(--chip-bg);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:9999px!important;font-size:.9375rem}
+  .nav button{padding:.48rem .95rem;transition:background .22s ease,color .22s ease}
+  .nav button:hover,.nav button[aria-current="page"]{background:var(--accent);color:#fff}
+  .nav button>span{opacity:1}
+}
+@media (max-width:1199.98px){
+  .nav-brand{font-size:1.2rem;padding:.45rem .9rem}
+}
+/* --- Reikuro404 Legal Navbar --- */
+:root{--acc:#EA580C}
+html[data-mode="dark"]{--acc:#F97316}
+.lg-brand{display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .95rem;border-radius:9999px;border:1px solid rgba(234,88,12,.3);background:rgba(255,247,239,.72);font-family:'Teko',sans-serif!important;font-weight:600;font-size:1.15rem;line-height:1;letter-spacing:.05em;text-decoration:none;color:var(--fg)}
+html[data-mode="dark"] .lg-brand{background:rgba(34,30,30,.72)}
+.lg-brand i{width:.45rem;height:.45rem;border-radius:50%;background:var(--acc)}
+.top .chip{border-color:rgba(234,88,12,.3)!important;transition:background .22s ease,color .22s ease,border-color .22s ease}
+.top .chip:hover{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
+.eye{color:var(--acc)!important}

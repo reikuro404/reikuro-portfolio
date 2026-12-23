@@ -1,0 +1,5 @@
+/* Base styles are loaded per-route via /css/{slug}.css to preserve exact 1:1 design tokens. */
+#react-root,
+.portfolio-react-host {
+    display: contents;
+}
